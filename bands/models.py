@@ -19,5 +19,5 @@ class Band(models.Model):
     description = models.TextField()
     image = models.ImageField(upload_to='band_images/', blank=True)
 
-def __str__(self):
-    return self.title
+    def __str__(self):
+        return self.name
