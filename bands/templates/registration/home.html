@@ -4,15 +4,30 @@
 {% block content %}
 <div class="page-wrap">
     <!-- Hero -->
-    <div style="padding: 3rem 0 2rem;">
-        <p style="color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;">Your music directory</p>
-        <h1 style="font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; margin-bottom: 1rem;">
-            Every band.<br>One place.
-        </h1>
-        <p style="color: var(--muted); max-width: 480px; line-height: 1.7; margin-bottom: 1.75rem;">
-            Discover bands across every genre, or add one to the vault yourself.
-        </p>
-        <a href="{% url 'bands:add_band' %}" class="btn-accent">+ Add a Band</a>
+    <div class="hero-grid">
+        <div class="hero-text" style="padding: 3rem 0 2rem;">
+            <p style="color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.75rem;">Your music directory</p>
+            <h1 style="font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; margin-bottom: 1rem;">
+                Every band.<br>One place.
+            </h1>
+            <p style="color: var(--muted); max-width: 480px; line-height: 1.7; margin-bottom: 1.75rem;">
+                Discover bands across every genre, or add one to the vault yourself.
+            </p>
+            <a href="{% url 'bands:add_band' %}" class="btn-accent">+ Add a Band</a>
+        </div>
+
+        <div class="hero-collage">
+            {% for band in bands|slice:":3" %}
+            <div class="collage-card collage-{{ forloop.counter }}">
+                {% if band.image %}
+                <img src="{{ band.image.url }}" alt="{{ band.name }}">
+                {% else %}
+                <div class="collage-placeholder">🎸</div>
+                {% endif %}
+                <span class="collage-label">{{ band.name }}</span>
+            </div>
+            {% endfor %}
+        </div>
     </div>
 
     <hr class="section-divider">
